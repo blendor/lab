@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://blendorsefaj.com/lab/dither-field">
+<title>Dither field — Lab</title>
+<link rel="stylesheet" href="../shared/demo.css">
+</head>
+<body>
+<canvas id="c" aria-label="Slow blobs drawn as a field of dots"></canvas>
+<p id="fallback" hidden>This demo needs WebGL2.</p>
+<form id="controls" class="controls" aria-label="Controls">
+  <label>Dot <input name="cell" type="range" min="4" max="18" step="1" value="9"><output>9</output></label>
+  <label>Speed <input name="speed" type="range" min="0" max="3" step="0.1" value="1"><output>1</output></label>
+  <label>Blobs <input name="blobs" type="range" min="1" max="6" step="1" value="3"><output>3</output></label>
+  <label><input name="pointer" type="checkbox"> Follow pointer</label>
+  <label><input name="strong" type="checkbox"> Strong dots</label>
+</form>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

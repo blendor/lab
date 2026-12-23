@@ -1,0 +1,7 @@
+{
+  "title": "Dither field",
+  "summary": "Slow lava-lamp blobs, drawn only with dots: a metaball field turned into a 4×4 ordered dither in one WebGL2 shader.",
+  "date": "2026-12-23",
+  "tags": ["webgl2", "shader", "dithering"],
+  "status": "published"
+}

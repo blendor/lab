@@ -1,0 +1,59 @@
+/* Bar stock: a page, not a canvas. Bars = CSS widths; the gap to par is drawn in dots (site halftone language). */
+body.page { height: auto; min-height: 100%; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 20px 48px; }
+.eyebrow { margin: 0; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); font-size: 11px; }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-bottom: 16px; }
+.legend { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; color: var(--mute); font-size: 11px; }
+.legend > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.key { display: inline-block; width: 14px; height: 10px; border-radius: 2px; }
+.key.on { background: var(--text); }
+.key.gap { background-image: radial-gradient(var(--mute) 1.2px, transparent 1.5px); background-size: 4px 4px; box-shadow: inset 0 0 0 1px var(--line); }
+.key.par { width: 2px; height: 14px; background: var(--text); }
+.key.base { width: 0; height: 14px; border-left: 2px dotted var(--mute); border-radius: 0; }
+.key.spare { box-shadow: inset 0 0 0 1px var(--mute); }
+
+.mods { display: flex; flex-wrap: wrap; gap: 10px 24px; padding: 12px 0 16px; color: var(--mute); }
+.mods label { display: flex; align-items: center; gap: 8px; }
+.mods input[type='range'] { width: 110px; accent-color: var(--text); }
+.mods input[type='checkbox'] { accent-color: var(--text); }
+.mods output { min-width: 4ch; color: var(--text); font-variant-numeric: tabular-nums; }
+.mods :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.row {
+	display: grid; grid-template-columns: 64px 1fr 56px; grid-template-areas: 'name track nums' '. order order';
+	align-items: center; gap: 4px 12px; padding: 12px 0; border-bottom: 1px solid var(--line);
+}
+@media (min-width: 600px) {
+	.row { grid-template-columns: 72px 1fr 64px 136px; grid-template-areas: 'name track nums order'; }
+}
+.name { grid-area: name; color: var(--text); }
+.nums { grid-area: nums; white-space: nowrap; text-align: right; color: var(--mute); font-variant-numeric: tabular-nums; }
+.have { color: var(--text); }
+.order { grid-area: order; text-align: right; color: var(--text); font-variant-numeric: tabular-nums; }
+.row.ok .order { color: var(--mute); }
+
+.track { grid-area: track; position: relative; height: 22px; border-radius: 3px; background: var(--line); background: color-mix(in srgb, var(--line) 45%, transparent); }
+.track .fill { position: absolute; inset: 0 auto 0 0; width: var(--on); background: var(--text); border-radius: 3px 0 0 3px; transition: width 0.12s ease-out; }
+/* Gap between on hand and par = what to order, in dots. Zero width when stock ≥ par. */
+.track .gap {
+	position: absolute; top: 0; bottom: 0; left: var(--on); width: max(0%, calc(var(--target) - var(--on)));
+	background-image: radial-gradient(var(--mute) 1.2px, transparent 1.5px); background-size: 5px 5px;
+	transition: left 0.12s ease-out, width 0.12s ease-out;
+}
+.track .mark { position: absolute; top: -4px; bottom: -4px; left: var(--target); width: 2px; margin-left: -1px; background: var(--text); transition: left 0.12s ease-out; }
+/* Plain par stays as a dotted ghost line when the modifiers move the target. */
+.track .base { display: none; position: absolute; top: -4px; bottom: -4px; left: var(--par); margin-left: -1px; border-left: 2px dotted var(--mute); }
+.row.moved .track .base { display: block; }
+/* Bottles a full case adds beyond the target: outlined, not filled. */
+.track .spare { position: absolute; top: 0; bottom: 0; left: var(--spare-from); width: var(--spare); box-shadow: inset 0 0 0 1px var(--mute); border-radius: 0 3px 3px 0; }
+/* The real control: invisible, full size, on top. Focus ring shows on the track. */
+.track input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: none; }
+.track:has(input:focus-visible) { outline: 2px solid var(--text); outline-offset: 3px; }
+
+.total { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0; color: var(--mute); }
+.total strong { font-size: 20px; font-weight: 500; color: var(--text); font-variant-numeric: tabular-nums; }
+.reset { font: inherit; color: var(--mute); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.reset:hover { color: var(--text); border-color: var(--text); }
+.reset:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .track .fill, .track .gap, .track .mark { transition: none; } }

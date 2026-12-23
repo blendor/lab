@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://blendorsefaj.com/lab/bar-stock">
+<title>Bar stock — Lab</title>
+<link rel="stylesheet" href="../shared/demo.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body class="page">
+<main>
+  <header class="head">
+    <p class="eyebrow">Weekly order · bottles</p>
+    <p class="legend"><span><span class="key on"></span>On hand</span> <span><span class="key gap"></span>To order</span> <span><span class="key spare"></span>Case spare</span> <span><span class="key par"></span>Target</span> <span><span class="key base"></span>Par</span></p>
+  </header>
+  <form id="mods" class="mods" aria-label="Modifiers">
+    <label><span>Busy week</span> <input name="busy" type="range" min="1" max="2" step="0.1" value="1"><output>1.0×</output></label>
+    <label><span>Safety stock</span> <input name="safety" type="range" min="0" max="50" step="5" value="0"><output>0%</output></label>
+    <label class="check"><input name="cases" type="checkbox"> <span>Order in cases</span></label>
+  </form>
+  <ul id="rows" class="rows"></ul>
+  <footer class="total" aria-live="polite">
+    <span id="count"></span>
+    <strong id="sum"></strong>
+  </footer>
+  <button id="reset" type="button" class="reset">Reset</button>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
